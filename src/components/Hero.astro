@@ -1,0 +1,82 @@
+---
+---
+<section class="hero min-h-screen flex items-center pt-32 pb-20 overflow-hidden relative">
+  <div class="container-custom relative z-10">
+    <div class="max-w-5xl mx-auto text-center animate-fade-in-up px-4">
+      <h1 class="text-5xl sm:text-6xl md:text-8xl font-black mb-10 leading-[1] tracking-tighter text-text-primary">
+        Construyendo el futuro con <br />
+        <span class="gradient-blue-purple">Código e IA</span>
+      </h1>
+      
+      <p class="text-lg md:text-xl text-text-secondary mb-16 max-w-4xl mx-auto leading-relaxed font-medium">
+        Junior Developer & DevOps en <strong class="text-text-primary">Corporación Grupo Drago</strong> | 
+        Estudiante de Ingeniería de Sistemas e Informática | 
+        Desarrollo Web (<span class="text-accent-blue">Nuxt3, Node.js</span>) | 
+        Automatización con <span class="text-indigo-500">n8n</span> e Integración de IA | 
+        <strong class="text-text-primary">Docker & Cloud Infrastructure</strong>
+      </p>
+      
+      <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-24">
+        <div class="tech-card group">
+          <div class="icon-box bg-accent-blue/10 text-accent-blue group-hover:bg-accent-blue group-hover:text-white">
+            <i class="fab fa-docker"></i>
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] font-black text-text-muted uppercase tracking-widest leading-none mb-1">Especialidad</p>
+            <p class="font-bold text-sm text-text-primary">Docker Expert</p>
+          </div>
+        </div>
+        
+        <div class="tech-card group">
+          <div class="icon-box bg-purple-500/10 text-purple-500 group-hover:bg-purple-500 group-hover:text-white">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] font-black text-text-muted uppercase tracking-widest leading-none mb-1">Sector</p>
+            <p class="font-bold text-sm text-text-primary">IoT Industrial</p>
+          </div>
+        </div>
+        
+        <div class="tech-card group">
+          <div class="icon-box bg-indigo-500/10 text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] font-black text-text-muted uppercase tracking-widest leading-none mb-1">Visión</p>
+            <p class="font-bold text-sm text-text-primary">IA Strategy</p>
+          </div>
+        </div>
+      </div>
+      
+      <a href="#sobre-mi" class="group relative inline-flex items-center justify-center w-14 h-14 rounded-full border border-border-subtle text-text-muted hover:text-accent-blue hover:border-accent-blue transition-all duration-500">
+        <i class="fas fa-chevron-down animate-bounce text-xl"></i>
+        <span class="absolute -bottom-8 text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Explorar</span>
+      </a>
+    </div>
+  </div>
+  
+  <!-- Improved Background Elements -->
+  <div class="absolute top-1/4 -left-20 w-96 h-96 bg-accent-blue/10 rounded-full blur-[120px] -z-0"></div>
+  <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] -z-0"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/5 rounded-full blur-[150px] -z-0"></div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .gradient-blue-purple {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-accent-blue via-indigo-500 to-purple-600;
+  }
+
+  .tech-card {
+    @apply flex items-center gap-4 bg-bg-secondary/50 px-6 py-4 rounded-[24px] border border-border-subtle hover:border-accent-blue/30 hover:shadow-2xl transition-all duration-500 backdrop-blur-sm;
+  }
+
+  .icon-box {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center text-xl transition-all duration-500;
+  }
+  
+  h1 {
+    font-family: 'Outfit', sans-serif;
+  }
+</style>

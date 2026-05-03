@@ -1,0 +1,150 @@
+---
+const projects = [
+  {
+    title: "INDUXA",
+    subtitle: "Plataforma Industrial IoT + IA",
+    icon: "fas fa-industry",
+    color: "accent-blue",
+    url: "https://induxa.drago.pe",
+    period: "mar. 2026 – Actualidad",
+    objective: "Desarrollar una infraestructura escalable para la convergencia de datos operativos (OT) y tecnologías de la información (IT), permitiendo la digitalización integral de procesos industriales bajo el estándar de la Industria 4.0.",
+    solution: "Diseñé y desplegué una plataforma basada en microservicios que centraliza el flujo de datos provenientes de sensores y dispositivos IoT. La arquitectura permite el procesamiento en tiempo real y la visualización de KPIs críticos a través de interfaces de alta fidelidad.",
+    features: [
+      "Ingesta de Datos en Tiempo Real: Conexión y sincronización de dispositivos IoT.",
+      "Dashboards de Alta Disponibilidad: Interfaces desarrolladas para la visualización de métricas críticas con latencia mínima.",
+      "Arquitectura Escalable: Implementación mediante contenedores para asegurar la portabilidad.",
+      "IA Aplicada: Integración de modelos para el análisis de patrones y optimización de flujos operativos."
+    ],
+    tech: ["Nuxt3", "Node.js", "PostgreSQL", "Docker", "PM2", "Grafana"]
+  },
+  {
+    title: "Datahub",
+    subtitle: "Visualización de Datos",
+    icon: "fas fa-database",
+    color: "purple-600",
+    url: "https://datahub.drago.pe",
+    description: "Plataforma de visualización y gestión de datos a gran escala construida con Nuxt 3 y arquitecturas modulares.",
+    tech: ["Nuxt 3", "PostgreSQL"]
+  },
+  {
+    title: "Drago Intranet",
+    subtitle: "Ecosistema Corporativo",
+    icon: "fas fa-building",
+    color: "accent-blue",
+    url: "https://drago.pe",
+    description: "Ecosistema interno corporativo para la gestión de procesos, comunicaciones y accesos seguros vía Authentik.",
+    tech: ["Vue.js", "IAM"]
+  },
+  {
+    title: "Tumerka.pe",
+    subtitle: "SaaS de Suscripciones",
+    icon: "fas fa-shopping-cart",
+    color: "indigo-600",
+    url: "https://tumerka.pe",
+    description: "Implementación de módulos de suscripción escalables y una API REST robusta diseñada para alta concurrencia.",
+    tech: ["Node.js", "Postgres"]
+  }
+];
+---
+
+<section id="proyectos" class="bg-bg-secondary transition-colors duration-300">
+  <div class="container-custom px-4">
+    <div class="text-center mb-24">
+      <div class="badge bg-accent-blue-soft text-accent-blue border border-accent-blue/20 mb-6 uppercase tracking-[0.3em]">Portafolio</div>
+      <h2 class="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-text-primary">Proyectos</h2>
+      <p class="text-text-secondary max-w-2xl mx-auto text-lg leading-relaxed">
+        Soluciones estratégicas que integran desarrollo industrial, automatización e infraestructura crítica.
+      </p>
+    </div>
+    
+    <div class="space-y-16">
+      {/* Featured Project: INDUXA */}
+      <div class="group relative bg-bg-primary rounded-[48px] border border-border-subtle p-8 md:p-16 hover:border-accent-blue/30 transition-all duration-700 shadow-2xl overflow-hidden">
+        <div class="absolute -right-20 -top-20 text-[250px] text-accent-blue/5 transform -rotate-12 group-hover:rotate-0 transition-transform duration-700">
+          <i class="fas fa-industry"></i>
+        </div>
+
+        <div class="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <div class="flex items-center gap-4 mb-8">
+              <span class="px-4 py-1.5 rounded-full bg-accent-blue/10 text-accent-blue text-[10px] font-black uppercase tracking-widest border border-accent-blue/20">Featured Project</span>
+              <span class="text-text-muted text-[10px] font-black uppercase tracking-widest">{projects[0].period}</span>
+            </div>
+            
+            <h3 class="text-4xl md:text-6xl font-black text-text-primary mb-2 tracking-tighter uppercase">{projects[0].title}</h3>
+            <p class="text-accent-blue font-bold text-lg mb-8">{projects[0].subtitle}</p>
+            
+            <div class="space-y-6 mb-12">
+              <div>
+                <h4 class="text-xs font-black text-text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
+                  <i class="fas fa-bullseye text-accent-blue"></i> Objetivo
+                </h4>
+                <p class="text-text-secondary text-sm leading-relaxed">{projects[0].objective}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-black text-text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
+                  <i class="fas fa-tools text-accent-blue"></i> Solución Técnica
+                </h4>
+                <p class="text-text-secondary text-sm leading-relaxed">{projects[0].solution}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              {projects[0].tech.map((t) => (
+                <span class="px-4 py-2 bg-bg-secondary text-[10px] font-black text-text-muted rounded-xl border border-border-subtle uppercase tracking-widest">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-bg-secondary/50 rounded-[32px] p-8 border border-border-subtle backdrop-blur-sm">
+            <h4 class="text-xs font-black text-text-primary uppercase tracking-widest mb-8 text-center border-b border-border-subtle pb-4">Funcionalidades Clave</h4>
+            <div class="space-y-6">
+              {projects[0].features.map((feature) => (
+                <div class="flex gap-4">
+                  <div class="w-8 h-8 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue text-xs shrink-0"><i class="fas fa-check"></i></div>
+                  <p class="text-xs text-text-secondary leading-relaxed"><strong class="text-text-primary block mb-1">{feature.split(':')[0]}</strong>{feature.split(':')[1]}</p>
+                </div>
+              ))}
+            </div>
+            <div class="mt-10 pt-10 border-t border-border-subtle text-center">
+              <a href={projects[0].url} target="_blank" class="btn btn-primary px-10 py-4 text-xs uppercase tracking-widest font-black">Explorar Induxa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Grid of Other Projects */}
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.slice(1).map((project) => (
+          <a href={project.url} target="_blank" class="card-premium group hover:border-accent-blue/40 transition-all duration-500 flex flex-col h-full bg-bg-primary/30">
+            <div class={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform bg-bg-secondary border border-border-subtle text-accent-blue`}>
+              <i class={project.icon}></i>
+            </div>
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="text-2xl font-black text-text-primary leading-tight">{project.title}</h3>
+                <p class="text-text-muted text-[10px] font-black uppercase tracking-widest mt-1">{project.subtitle}</p>
+              </div>
+              <i class="fas fa-external-link-alt text-text-muted text-xs opacity-0 group-hover:opacity-100 transition-opacity"></i>
+            </div>
+            <p class="text-text-secondary text-sm mb-8 leading-relaxed flex-1 italic">
+              {project.description}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <span class="px-3 py-1.5 bg-bg-secondary text-[9px] font-black text-text-muted rounded-lg border border-border-subtle uppercase tracking-tighter">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+</style>

@@ -1,0 +1,60 @@
+---
+---
+<header class="fixed w-full z-[100] px-4 md:px-6 py-6 transition-all duration-300" id="main-header">
+  <nav class="max-w-6xl mx-auto flex justify-between items-center glass rounded-full px-4 md:px-8 py-3 md:py-4 shadow-sm">
+    <div class="logo">
+      <a href="/" class="text-xl md:text-2xl font-black tracking-tighter">
+        JAMES<span class="text-accent-blue">LLM</span>
+      </a>
+    </div>
+    
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#sobre-mi" class="text-xs font-black uppercase tracking-widest text-text-secondary hover:text-accent-blue transition-colors">Sobre mí</a>
+      <a href="#via" class="text-xs font-black uppercase tracking-widest text-text-secondary hover:text-accent-blue transition-colors">Vectorial IA</a>
+      <a href="#proyectos" class="text-xs font-black uppercase tracking-widest text-text-secondary hover:text-accent-blue transition-colors">Proyectos</a>
+      <a href="#experiencia" class="text-xs font-black uppercase tracking-widest text-text-secondary hover:text-accent-blue transition-colors">Experiencia</a>
+      <a href="#stack" class="text-xs font-black uppercase tracking-widest text-text-secondary hover:text-accent-blue transition-colors">Stack</a>
+    </div>
+    
+    <div class="flex items-center gap-3 md:gap-4">
+      <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-bg-accent transition-all">
+        <i class="fas fa-sun hidden dark:block"></i>
+        <i class="fas fa-moon block dark:hidden"></i>
+      </button>
+      
+      <!-- <a href="mailto:ronallapapasca@gmail.com" class="btn btn-primary px-4 md:px-6 py-2 md:py-2.5 text-xs md:text-sm uppercase tracking-widest font-black">
+        Contacto
+      </a> -->
+      
+      <button class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-text-secondary">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+
+  // Scroll effect
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('py-4');
+      header?.classList.remove('py-6');
+    } else {
+      header?.classList.add('py-6');
+      header?.classList.remove('py-4');
+    }
+  });
+</script>
+
+<style>
+  @reference "../styles/global.css";
+  a { font-family: 'Outfit', sans-serif; }
+</style>

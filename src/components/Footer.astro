@@ -1,0 +1,85 @@
+---
+---
+<footer class="bg-bg-primary pt-32 pb-16 relative overflow-hidden transition-colors duration-300">
+  <div class="container-custom px-4 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-20 items-start mb-24">
+      <div>
+        <div class="text-4xl font-black tracking-tighter mb-8 text-text-primary">
+          JAMES<span class="text-accent-blue">LLM</span>
+        </div>
+        <p class="text-text-secondary text-lg max-w-md leading-relaxed font-medium mb-12">
+          Transformando la complejidad técnica en sistemas eficientes, éticos y escalables. 
+          Especialista en desarrollo industrial, infraestructura crítica e IA responsable.
+        </p>
+        
+        <div class="flex flex-col gap-6">
+          <a href="mailto:ronallapapasca@gmail.com" class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue group-hover:bg-accent-blue group-hover:text-white transition-all duration-300">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-black uppercase tracking-widest text-text-muted leading-none mb-1">Email de contacto</p>
+              <p class="text-text-primary font-bold">ronallapapasca@gmail.com</p>
+            </div>
+          </a>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-accent-orange/10 flex items-center justify-center text-accent-orange">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-black uppercase tracking-widest text-text-muted leading-none mb-1">Ubicación</p>
+              <p class="text-text-primary font-bold">Chiclayo / Remoto</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-12">
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-[0.3em] text-text-primary mb-8">Navegación</h4>
+          <ul class="space-y-4">
+            <li><a href="#sobre-mi" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors">Sobre mí</a></li>
+            <li><a href="#proyectos" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors">Proyectos</a></li>
+            <li><a href="#experiencia" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors">Experiencia</a></li>
+            <li><a href="#stack" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors">Tecnologías</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-[0.3em] text-text-primary mb-8">Social</h4>
+          <ul class="space-y-4">
+            <li><a href="https://github.com/Jamesllm" target="_blank" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors flex items-center gap-2"><i class="fab fa-github"></i> GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/vectorial-ia/" target="_blank" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors flex items-center gap-2"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+            <li><a href="#" class="text-sm font-bold text-text-secondary hover:text-accent-blue transition-colors flex items-center gap-2"><i class="fab fa-instagram"></i> Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-16 border-t border-border-subtle flex flex-col md:flex-row justify-between items-center gap-8">
+      <p class="text-text-muted text-[10px] font-black uppercase tracking-[0.3em] text-center md:text-left">
+        &copy; {new Date().getFullYear()} Jamesllm / Ronal Llapapasca. <br class="md:hidden" /> Desarrollado con <i class="fas fa-heart text-red-500 mx-1"></i> en Astro.
+      </p>
+      
+      <button id="back-to-top" class="group flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] text-text-muted hover:text-accent-blue transition-colors">
+        Volver arriba
+        <div class="w-10 h-10 rounded-full border border-border-subtle flex items-center justify-center group-hover:border-accent-blue transition-colors">
+          <i class="fas fa-arrow-up"></i>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  {/* Background glow */}
+  <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-blue/5 rounded-full blur-[120px]"></div>
+</footer>
+
+<script>
+  document.getElementById('back-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<style>
+  @reference "../styles/global.css";
+  h4 { font-family: 'Outfit', sans-serif; }
+</style>

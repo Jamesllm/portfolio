@@ -1,0 +1,141 @@
+---
+const experiences = [
+  {
+    role: "Junior Developer & System Administrator",
+    company: "Corporación Grupo Drago",
+    period: "ene. 2026 - actualidad",
+    type: "Jornada completa",
+    description: "Enfocado en la modernización de la infraestructura corporativa, seguridad de identidad y el desarrollo de plataformas industriales de alta complejidad.",
+    achievements: [
+      {
+        title: "Observabilidad de Sistemas (Grafana)",
+        content: "Implementé un ecosistema de monitoreo avanzado con Grafana y Prometheus para la supervisión en tiempo real de VMs y SO."
+      },
+      {
+        title: "Gestión de Identidad (IAM)",
+        content: "Desplegué Authentik como plataforma centralizada de identidad, logrando una unificación de accesos segura para todas las aplicaciones."
+      },
+      {
+        title: "Arquitectura Industrial IoT (INDUXA)",
+        content: "Lidero el desarrollo técnico utilizando Docker para garantizar la portabilidad y escalabilidad del monitoreo de activos industriales."
+      },
+      {
+        title: "Infraestructura Web",
+        content: "Superviso la optimización de rendimiento de drago.pe, elevando los estándares de escalabilidad de sus servicios digitales."
+      }
+    ],
+    tech: ["Docker", "Grafana", "Authentik", "Prometheus"]
+  },
+  {
+    role: "Junior Developer",
+    company: "Corporación Grupo Drago",
+    period: "feb. 2025 - dic. 2025",
+    type: "Jornada completa",
+    description: "Responsable de la optimización del backend corporativo y la automatización de procesos mediante IA y orquestación de servicios.",
+    achievements: [
+      {
+        title: "Orquestación y Disponibilidad",
+        content: "Aseguré el uptime de servicios críticos mediante gestión avanzada con PM2 y aprovisionamiento de APIs de IA Generativa."
+      },
+      {
+        title: "Administración de Datos (DBA)",
+        content: "Gestión integral de PostgreSQL: diseño de esquemas, optimización de consultas y seguridad de datos."
+      },
+      {
+        title: "Automatización con IA",
+        content: "Diseñé flujos en n8n integrados con modelos de IA para la automatización de soporte y ventas."
+      }
+    ],
+    tech: ["PM2", "PostgreSQL", "n8n", "AI APIs"]
+  },
+  {
+    role: "Junior Developer",
+    company: "Corporación Grupo Drago",
+    period: "jul. 2023 - ene. 2025",
+    type: "Contrato de prácticas",
+    description: "Desarrollo inicial de productos digitales con foco en UI/UX y construcción de APIs robustas.",
+    achievements: [
+      {
+        title: "TuMerka (tumerka.pe)",
+        content: "Implementé el módulo de suscripción y desarrollé funcionalidades clave en la API REST con Node.js."
+      },
+      {
+        title: "Datahub (datahub.drago.pe)",
+        content: "Creé componentes personalizados en Vue.js, optimizando la responsividad y consistencia visual."
+      },
+      {
+        title: "Drago Intranet & TestControl",
+        content: "Lideró el desarrollo desde cero utilizando Nuxt3, estableciendo una arquitectura modular."
+      },
+      {
+        title: "IA & Chatbots",
+        content: "Integración de chatbots basados en ChatGPT para resolución de FAQs y optimización de búsquedas internas."
+      }
+    ],
+    tech: ["Nuxt3", "Vue.js", "Node.js", "Postgres"]
+  }
+];
+---
+
+<section id="experiencia" class="bg-bg-primary transition-colors duration-300 relative overflow-hidden">
+  <div class="container-custom px-4 relative z-10">
+    <div class="text-center mb-24">
+      <div class="badge bg-accent-blue-soft text-accent-blue border border-accent-blue/20 mb-6 uppercase tracking-[0.3em]">Timeline</div>
+      <h2 class="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-text-primary">Experiencia</h2>
+      <p class="text-text-secondary max-w-2xl mx-auto text-lg leading-relaxed">
+        Trayectoria técnica enfocada en la evolución de sistemas escalables y gestión de infraestructura crítica.
+      </p>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto">
+      <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-accent-blue via-accent-orange to-transparent opacity-30 transform md:-translate-x-1/2"></div>
+
+      <div class="space-y-24">
+        {experiences.map((exp, index) => (
+          <div class={`relative flex flex-col md:flex-row items-center gap-12 ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}>
+            <div class="absolute left-[-11px] md:left-1/2 top-0 md:top-1/2 w-6 h-6 rounded-full bg-bg-primary border-4 border-accent-blue z-20 transform md:-translate-x-1/2 md:-translate-y-1/2 shadow-[0_0_20px_rgba(59,130,246,0.3)]"></div>
+
+            <div class="w-full md:w-[45%]">
+              <div class="card-premium group">
+                <div class="mb-8">
+                  <span class="inline-block px-4 py-1 rounded-lg bg-bg-accent border border-border-subtle text-[10px] font-black text-accent-blue uppercase tracking-widest mb-4">
+                    {exp.period}
+                  </span>
+                  <h3 class="text-2xl font-black text-text-primary mb-2 leading-tight">{exp.role}</h3>
+                  <p class="text-accent-blue dark:text-accent-orange font-bold text-xs uppercase tracking-widest">{exp.company}</p>
+                </div>
+
+                <p class="text-text-secondary text-sm mb-8 leading-relaxed italic border-l-2 border-accent-blue/30 pl-4">
+                  {exp.description}
+                </p>
+
+                <div class="space-y-4 mb-8">
+                  {exp.achievements.slice(0, 2).map((item) => (
+                    <div class="group/item">
+                      <h4 class="text-xs font-black text-text-primary mb-1 uppercase tracking-wider group-hover/item:text-accent-blue transition-colors">{item.title}</h4>
+                      <p class="text-[11px] text-text-muted leading-relaxed">{item.content}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span class="px-3 py-1 bg-bg-accent text-[9px] font-black text-text-muted rounded-md border border-border-subtle uppercase">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div class="hidden md:block md:w-[45%]"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+</style>

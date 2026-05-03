@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import VIA from '../components/VIA.astro';
+import Projects from '../components/Projects.astro';
+import Certifications from '../components/Certifications.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+	<Header />
+	<main>
+		<Hero />
+		<About />
+		<VIA />
+		<Projects />
+		<Certifications />
+		<Experience />
+		<Stack />
+	</main>
+	<Footer />
+
+	<!-- Chatbot Pixel -->
+	<!-- <div id="chatbot-container" class="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-[200]">
+		<div id="chat-window" class="hidden flex flex-col bg-white dark:bg-slate-900 w-[calc(100vw-32px)] sm:w-[380px] h-[550px] mb-6 rounded-[32px] overflow-hidden shadow-2xl border border-border-subtle animate-fade-in-up">
+			<div class="bg-accent-blue p-6 flex items-center justify-between text-white shrink-0">
+				<div class="flex items-center gap-3">
+					<div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+						<i class="fas fa-cat"></i>
+					</div>
+					<div>
+						<p class="font-bold text-sm leading-none mb-1">Pixel</p>
+						<p class="text-[10px] opacity-80 uppercase tracking-widest font-black leading-none">VIA Assistant</p>
+					</div>
+				</div>
+				<button id="close-chat" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded-full transition-colors">
+					<i class="fas fa-times"></i>
+				</button>
+			</div>
+			
+			<div id="chat-messages" class="flex-1 p-6 overflow-y-auto bg-slate-50 dark:bg-slate-950 space-y-4 scrollbar-hide">
+				<div class="bot-msg">
+					<div class="inline-block p-4 rounded-2xl rounded-tl-none bg-white dark:bg-slate-800 shadow-sm border border-border-subtle text-sm text-text-primary dark:text-slate-200 leading-relaxed">
+						¡Hola! Soy <strong>Pixel</strong> de VIA. <br><br> ¿Quieres saber sobre los proyectos de Ronal en Grupo Drago o sobre su Record Guinness?
+					</div>
+				</div>
+			</div>
+			
+			<div class="p-6 bg-white dark:bg-slate-900 border-t border-border-subtle shrink-0">
+				<div class="flex gap-2 bg-slate-100 dark:bg-slate-800 p-2 rounded-2xl border border-border-subtle focus-within:border-accent-blue transition-colors">
+					<input id="chat-input" type="text" placeholder="Escribe a Pixel..." class="bg-transparent px-4 py-2 text-sm flex-1 outline-none text-text-primary dark:text-white min-w-0">
+					<button id="send-msg" class="w-10 h-10 bg-accent-blue text-white rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors shadow-sm shrink-0">
+						<i class="fas fa-paper-plane text-xs"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+		
+		<button id="toggle-chat" class="w-14 h-14 md:w-16 md:h-16 bg-accent-orange text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:rotate-12 transition-all duration-300">
+			<i class="fas fa-comments text-2xl"></i>
+		</button>
+	</div> -->
+</Layout>
+
+<script>
+	const toggleBtn = document.getElementById('toggle-chat');
+	const closeBtn = document.getElementById('close-chat');
+	const chatWindow = document.getElementById('chat-window');
+	const chatInput = document.getElementById('chat-input') as HTMLInputElement;
+	const sendBtn = document.getElementById('send-msg');
+	const messagesContainer = document.getElementById('chat-messages');
+
+	let isOpen = false;
+
+	function toggleChat() {
+		isOpen = !isOpen;
+		if (isOpen) {
+			chatWindow?.classList.remove('hidden');
+			chatWindow?.classList.add('flex');
+		} else {
+			chatWindow?.classList.add('hidden');
+			chatWindow?.classList.remove('flex');
+		}
+	}
+
+	function addMessage(text: string, isBot: boolean) {
+		const msgDiv = document.createElement('div');
+		msgDiv.className = isBot ? 'bot-msg' : 'user-msg flex justify-end';
+		
+		const innerDiv = document.createElement('div');
+		innerDiv.className = isBot 
+			? 'inline-block p-4 rounded-2xl rounded-tl-none bg-white dark:bg-slate-800 shadow-sm border border-border-subtle text-sm text-text-primary dark:text-slate-200 leading-relaxed max-w-[85%]'
+			: 'inline-block p-4 rounded-2xl rounded-tr-none bg-accent-blue text-white shadow-md text-sm leading-relaxed max-w-[85%]';
+		
+		innerDiv.innerHTML = text;
+		msgDiv.appendChild(innerDiv);
+		messagesContainer?.appendChild(msgDiv);
+		
+		if (messagesContainer) {
+			messagesContainer.scrollTop = messagesContainer.scrollHeight;
+		}
+	}
+
+	function handleSend() {
+		const text = chatInput?.value.trim();
+		if (!text) return;
+		
+		addMessage(text, false);
+		chatInput.value = '';
+		
+		setTimeout(() => {
+			let response = "Interesante... Ronal te puede contar más sobre eso. ¿Te gustaría ver su LinkedIn?";
+			const input = text.toLowerCase();
+			
+			if (input.includes('record') || input.includes('guinness')) {
+				response = "¡Sí! Ronal participó en la lección de IA más grande del mundo en la UTP con Google Cloud. ¡Es un hito increíble!";
+			} else if (input.includes('via') || input.includes('vectorial')) {
+				response = "VIA (Vectorial IA) es el emprendimiento de Ronal enfocado en infraestructura y soluciones de IA ética.";
+			} else if (input.includes('drago')) {
+				response = "En Grupo Drago, Ronal gestiona servidores críticos y desarrolla plataformas como INDUXA y Tumerka.pe.";
+			}
+			
+			addMessage(response, true);
+		}, 800);
+	}
+
+	toggleBtn?.addEventListener('click', toggleChat);
+	closeBtn?.addEventListener('click', toggleChat);
+	sendBtn?.addEventListener('click', handleSend);
+	chatInput?.addEventListener('keypress', (e) => {
+		if (e.key === 'Enter') handleSend();
+	});
+</script>

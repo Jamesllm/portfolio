@@ -1,0 +1,107 @@
+---
+const verticals = [
+  {
+    title: "Automatización e IA Ética",
+    description: "Diseño de soluciones inteligentes bajo principios de transparencia y responsabilidad.",
+    icon: "fas fa-brain"
+  },
+  {
+    title: "Arquitectura y Despliegue",
+    description: "Orquestación con Docker, PM2 y servidores Linux para asegurar alta disponibilidad.",
+    icon: "fas fa-server"
+  },
+  {
+    title: "Web de Alto Rendimiento",
+    description: "Creación de ecosistemas digitales robustos, rápidos y optimizados.",
+    icon: "fas fa-rocket"
+  },
+  {
+    title: "Data Insights",
+    description: "Visualización avanzada para convertir datos en decisiones estratégicas.",
+    icon: "fas fa-chart-pie"
+  }
+];
+---
+
+<section id="via" class="bg-bg-secondary relative overflow-hidden transition-colors duration-300">
+  <div class="container-custom px-4">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+      <div class="order-2 lg:order-1">
+        <div class="badge bg-accent-blue-soft text-accent-blue border border-accent-blue/20 mb-6">Vectorial IA</div>
+        <h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight text-text-primary">Ingeniería de Sistemas & IA Ética</h2>
+        <p class="text-lg md:text-xl text-text-secondary mb-8 italic font-medium leading-relaxed">
+          "Transformamos la complejidad técnica en sistemas eficientes, éticos y escalables."
+        </p>
+        <p class="text-text-secondary mb-12 leading-relaxed text-lg">
+          En Vectorial, no solo implementamos tecnología; trazamos la dirección del crecimiento digital. Cerramos la brecha entre el desarrollo de software y la infraestructura crítica mediante sistemas de vanguardia y una Inteligencia Artificial responsable.
+        </p>
+        
+        <div class="grid sm:grid-cols-2 gap-6 mb-12">
+          {verticals.map((v) => (
+            <div class="p-6 rounded-[24px] bg-bg-primary border border-border-subtle hover:border-accent-blue transition-all duration-300 group">
+              <div class="w-12 h-12 bg-bg-secondary rounded-xl flex items-center justify-center shadow-sm text-accent-blue text-xl mb-4 group-hover:scale-110 transition-transform">
+                <i class={v.icon}></i>
+              </div>
+              <h4 class="font-bold text-base mb-2 text-text-primary">{v.title}</h4>
+              <p class="text-text-secondary text-xs leading-relaxed">{v.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-accent-orange-soft text-accent-orange text-[10px] font-black uppercase tracking-widest border border-accent-orange/10">
+            <i class="fas fa-flask"></i> PoC Ready
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-accent-blue-soft text-accent-blue text-[10px] font-black uppercase tracking-widest border border-accent-blue/10">
+            <i class="fas fa-infinity"></i> DevOps Focus
+          </div>
+        </div>
+      </div>
+      
+      <div class="order-1 lg:order-2 lg:sticky lg:top-32 relative group">
+        <div class="absolute -inset-10 bg-accent-blue/5 blur-[100px] rounded-full -z-0"></div>
+        <div class="card-premium relative bg-white dark:bg-slate-900 border-none shadow-2xl p-6 md:p-10 overflow-hidden">
+          <div class="relative mb-12 group/pixel">
+            <div class="absolute -inset-2 bg-linear-to-r from-accent-blue to-accent-orange rounded-[42px] blur opacity-20 group-hover/pixel:opacity-40 transition-opacity duration-700"></div>
+            <img src="/pixel_by_via.png" alt="Pixel by VIA" class="relative w-full h-auto aspect-square object-cover rounded-[40px] shadow-2xl border-2 border-white/10" />
+          </div>
+          
+          <div class="flex items-center gap-4 mb-8 bg-bg-primary/50 p-4 rounded-2xl border border-border-subtle">
+            <div class="w-12 h-12 bg-accent-orange-soft rounded-full flex items-center justify-center text-accent-orange text-2xl">
+              <i class="fas fa-cat"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-black text-text-primary leading-tight">Pixel</h3>
+              <p class="text-accent-orange font-black tracking-widest uppercase text-[10px]">Agente de Agilidad & IA</p>
+            </div>
+          </div>
+          
+          <div class="bg-slate-950 p-6 rounded-2xl text-left font-mono text-sm shadow-inner relative overflow-hidden">
+            <div class="flex gap-2 mb-4">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <div class="space-y-1 text-xs md:text-sm">
+              <p class="text-accent-blue opacity-80">$ status check via-system</p>
+              <p class="text-green-400">● All systems operational</p>
+              <p class="text-accent-blue opacity-80">$ agent init pixel</p>
+              <p class="text-accent-orange">"Incluso el sistema más complejo debe ser intuitivo y veloz. ¡Listo para innovar!"</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-8 border-t border-border-subtle flex justify-center">
+            <a href="https://www.linkedin.com/company/vectorial-ia/" target="_blank" class="btn btn-primary px-8 py-3 text-xs uppercase tracking-widest font-black">
+              <i class="fab fa-linkedin mr-2 text-lg"></i> Ver Publicaciones
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+</style>

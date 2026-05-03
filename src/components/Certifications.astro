@@ -1,0 +1,104 @@
+---
+const certifications = [
+  {
+    title: "Endpoint Security",
+    issuer: "Cisco",
+    date: "may. 2026",
+    icon: "fas fa-shield-alt"
+  },
+  {
+    title: "Enterprise Design Thinking Practitioner",
+    issuer: "IBM",
+    date: "abr. 2026",
+    icon: "fas fa-lightbulb"
+  },
+  {
+    title: "Introducción al Líder en AI Generativa",
+    issuer: "Google Cloud",
+    date: "ago. 2025",
+    icon: "fab fa-google"
+  },
+  {
+    title: "Introducción a Ciberseguridad",
+    issuer: "Cisco Networking Academy",
+    date: "abr. 2026",
+    icon: "fas fa-user-shield"
+  },
+  {
+    title: "Domina la IA con Gemini",
+    issuer: "Google Cloud",
+    date: "dic. 2025",
+    icon: "fas fa-brain"
+  },
+  {
+    title: "Cloud Computing",
+    issuer: "Google Cloud",
+    date: "jun. 2023",
+    icon: "fas fa-cloud"
+  },
+  {
+    title: "CCNA: Introduction to Networks",
+    issuer: "Cisco",
+    date: "jul. 2025",
+    icon: "fas fa-network-wired"
+  },
+  {
+    title: "Asistente de docencia en Física",
+    issuer: "UTP",
+    date: "ago. 2024",
+    icon: "fas fa-graduation-cap"
+  },
+  {
+    title: "Asistente de docencia en Algorítmica",
+    issuer: "UTP",
+    date: "ago. 2024",
+    icon: "fas fa-code"
+  },
+  {
+    title: "Certificado Inglés A2 MCER",
+    issuer: "UTP",
+    date: "ago. 2024",
+    icon: "fas fa-language"
+  },
+  {
+    title: "Azure Fundamentals (AZ-900)",
+    issuer: "Microsoft",
+    date: "mar. 2023",
+    icon: "fab fa-microsoft"
+  }
+];
+---
+
+<section id="certificaciones" class="bg-bg-primary transition-colors duration-300">
+  <div class="container-custom px-4">
+    <div class="text-center mb-20">
+      <div class="badge bg-purple-600/10 text-purple-600 border border-purple-600/20 mb-6 uppercase tracking-[0.3em]">Credenciales</div>
+      <h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight text-text-primary">Licencias & Certificaciones</h2>
+      <p class="text-text-secondary max-w-2xl mx-auto text-lg leading-relaxed">
+        Formación continua en ciberseguridad, nube e inteligencia artificial avalada por líderes de la industria.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {certifications.map((cert) => (
+        <div class="group p-6 rounded-3xl bg-bg-secondary border border-border-subtle hover:border-accent-blue transition-all duration-300 flex items-start gap-5">
+          <div class="w-12 h-12 bg-bg-primary rounded-2xl flex items-center justify-center text-accent-blue text-xl border border-border-subtle group-hover:scale-110 transition-transform">
+            <i class={cert.icon}></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-sm text-text-primary mb-1 line-clamp-2 leading-tight">{cert.title}</h4>
+            <div class="flex flex-col gap-1">
+              <span class="text-[10px] font-black text-accent-blue uppercase tracking-widest">{cert.issuer}</span>
+              <span class="text-[10px] text-text-muted font-bold">{cert.date}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  h2, h4 { font-family: 'Outfit', sans-serif; }
+</style>
